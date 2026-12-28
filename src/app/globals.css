@@ -61,6 +61,77 @@ body {
   background: rgba(201, 58, 65, 0.4);
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-marca-400);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.aparecer {
+  animation: aparecer 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* En pantalla las tablas de las hojas también necesitan rejilla. */
+.hoja table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hoja th,
+.hoja td {
+  border: 1px solid var(--color-borde);
+  padding: 6px 8px;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.hoja th {
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-alta);
+}
+
+.hoja tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tabla-hoja {
+  overflow-x: auto;
+}
+
+@media screen and (max-width: 640px) {
+  .tabla-hoja table {
+    min-width: 560px;
+  }
+}
+
 /*
  * Impresión: los reportes se exportan a PDF con el propio diálogo del navegador
  * ("Guardar como PDF"), sin añadir ninguna dependencia. El tema oscuro se apaga
@@ -103,6 +174,18 @@ body {
     border-color: #999 !important;
   }
 
+  .hoja .tabla-hoja {
+    overflow: visible;
+  }
+
+  .hoja tbody tr:nth-child(even) {
+    background: transparent;
+  }
+
+  .aparecer {
+    animation: none;
+  }
+
   .hoja table {
     width: 100%;
     border-collapse: collapse;
@@ -137,24 +220,4 @@ body {
     /* El sello va al final de la última página, no repetido en cada una. */
     break-inside: avoid;
   }
-}
-
-/* En pantalla las tablas de las hojas también necesitan rejilla. */
-.hoja table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.hoja th,
-.hoja td {
-  border: 1px solid var(--color-borde);
-  padding: 6px 8px;
-  font-size: 13px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.hoja th {
-  font-weight: 600;
-  color: var(--color-texto-suave);
 }

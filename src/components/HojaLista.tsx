@@ -18,40 +18,42 @@ function CeldaAsistencia({ cita }: { cita: Cita }) {
 
 function TablaCitas({ citas }: { citas: Cita[] }) {
   return (
-    <table>
-      <thead>
-        <tr>
-          <th className="w-20 text-left">Hora</th>
-          <th className="text-left">Paciente</th>
-          <th className="w-28 text-left">Expediente</th>
-          <th className="w-36 text-left">Teléfonos</th>
-          <th className="w-28 text-left">Confirmación</th>
-          <th className="w-36 text-left">Asistencia</th>
-        </tr>
-      </thead>
-      <tbody>
-        {citas.map((c) => (
-          <tr key={c.id} className="evitar-corte">
-            <td className="tabular-nums">{formatHora(c.hora)}</td>
-            <td>
-              {c.nombrePaciente || "Sin nombre"}
-              {c.origen === "nuevo-ingreso" && (
-                <span className="text-texto-suave"> · sin cita previa</span>
-              )}
-            </td>
-            <td>{c.expediente.trim() || "—"}</td>
-            <td>
-              {[c.telefonoPaciente, c.telefonoFamiliar].filter((t) => t.trim()).join(" / ") ||
-                "—"}
-            </td>
-            <td>{metaEstado(c.estado).label}</td>
-            <td>
-              <CeldaAsistencia cita={c} />
-            </td>
+    <div className="tabla-hoja">
+      <table>
+        <thead>
+          <tr>
+            <th className="w-20 text-left">Hora</th>
+            <th className="text-left">Paciente</th>
+            <th className="w-28 text-left">Expediente</th>
+            <th className="w-36 text-left">Teléfonos</th>
+            <th className="w-28 text-left">Confirmación</th>
+            <th className="w-36 text-left">Asistencia</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {citas.map((c) => (
+            <tr key={c.id} className="evitar-corte">
+              <td className="tabular-nums">{formatHora(c.hora)}</td>
+              <td>
+                {c.nombrePaciente || "Sin nombre"}
+                {c.origen === "nuevo-ingreso" && (
+                  <span className="text-texto-suave"> · sin cita previa</span>
+                )}
+              </td>
+              <td>{c.expediente.trim() || "—"}</td>
+              <td>
+                {[c.telefonoPaciente, c.telefonoFamiliar].filter((t) => t.trim()).join(" / ") ||
+                  "—"}
+              </td>
+              <td>{metaEstado(c.estado).label}</td>
+              <td>
+                <CeldaAsistencia cita={c} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
