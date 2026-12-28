@@ -2,12 +2,14 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { formatFechaLarga, hoyISO } from "@/lib/fecha";
+import { formatFechaLarga } from "@/lib/fecha";
+import { fechaDeParametro } from "@/lib/presentacion";
 import { useCitas } from "@/lib/store";
 import { HojaLista } from "@/components/HojaLista";
 import { HojaResumen } from "@/components/HojaResumen";
 import { ClipboardList, FileText, Printer } from "@/components/icons";
-import { Button, Card, Input, PageHeader, cn } from "@/components/ui";
+import { SelectorFecha } from "@/components/SelectorFecha";
+import { Button, Card, Cargando, PageHeader, claseFiltro } from "@/components/ui";
 
 type Documento = "lista" | "resumen";
 
@@ -26,7 +28,7 @@ const DOCUMENTOS: { slug: Documento; label: string; descripcion: string }[] = [
 
 export default function ReportesPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-texto-suave">Cargando…</div>}>
+    <Suspense fallback={<Cargando />}>
       <Reportes />
     </Suspense>
   );
@@ -37,7 +39,7 @@ function Reportes() {
   const searchParams = useSearchParams();
   const citas = useCitas();
 
-  const fecha = searchParams.get("fecha") || hoyISO();
+  const fecha = fechaDeParametro(searchParams.get("fecha"));
   const docParam = searchParams.get("doc");
   const doc: Documento = docParam === "resumen" ? "resumen" : "lista";
 
@@ -62,43 +64,34 @@ function Reportes() {
           }
         />
 
-        <Card className="mb-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:justify-between">
-          <label className="block sm:w-56">
-            <span className="mb-1.5 block text-sm font-medium text-texto">Fecha</span>
-            <Input
-              type="date"
-              value={fecha}
-              onChange={(e) => irA(e.target.value || hoyISO(), doc)}
-            />
-          </label>
+        <Card className="mb-4 flex flex-col gap-4 p-4 md:flex-row md:items-end md:justify-between">
+          <SelectorFecha fecha={fecha} onCambiar={(f) => irA(f, doc)} />
 
-          <div className="flex flex-wrap gap-1.5">
-            {DOCUMENTOS.map((d) => (
-              <button
-                key={d.slug}
-                type="button"
-                onClick={() => irA(fecha, d.slug)}
-                aria-pressed={doc === d.slug}
-                title={d.descripcion}
-                className={cn(
-                  "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                  doc === d.slug
-                    ? "bg-marca-600 text-white"
-                    : "border border-borde bg-superficie-alta text-texto-suave hover:text-texto",
-                )}
-              >
-                {d.slug === "lista" ? (
-                  <ClipboardList width={14} height={14} className="mr-1.5 inline align-text-bottom" />
-                ) : (
-                  <FileText width={14} height={14} className="mr-1.5 inline align-text-bottom" />
-                )}
-                {d.label}
-              </button>
-            ))}
+          <div>
+            <p className="mb-1.5 text-sm font-medium text-texto">Documento</p>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Documento">
+              {DOCUMENTOS.map((d) => (
+                <button
+                  key={d.slug}
+                  type="button"
+                  onClick={() => irA(fecha, d.slug)}
+                  aria-pressed={doc === d.slug}
+                  title={d.descripcion}
+                  className={claseFiltro(doc === d.slug)}
+                >
+                  {d.slug === "lista" ? (
+                    <ClipboardList width={14} height={14} />
+                  ) : (
+                    <FileText width={14} height={14} />
+                  )}
+                  {d.label}
+                </button>
+              ))}
+            </div>
           </div>
         </Card>
 
-        <p className="mb-4 text-xs text-texto-suave">
+        <p className="mb-5 text-sm text-texto-suave">
           {meta.descripcion} Para guardar el PDF, elige «Guardar como PDF» en el destino del
           diálogo de impresión.
         </p>

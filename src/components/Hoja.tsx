@@ -23,7 +23,7 @@ export function Hoja({
   children: ReactNode;
 }) {
   return (
-    <article className="hoja rounded-2xl border border-borde bg-superficie p-6 shadow-sm shadow-black/40 print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
+    <article className="hoja rounded-2xl border border-borde bg-superficie p-4 sm:p-8 shadow-sm shadow-black/40 print:rounded-none print:border-0 print:bg-transparent print:p-0 print:shadow-none">
       <div className="hoja-encabezado mb-6 flex items-center gap-4 border-b border-borde pb-4">
         <LogoDemo width={56} height={56} className="shrink-0" />
         <div className="min-w-0">

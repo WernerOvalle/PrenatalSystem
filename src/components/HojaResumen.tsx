@@ -10,26 +10,28 @@ function ListaPacientes({ citas }: { citas: Cita[] }) {
     return <p className="text-sm text-texto-suave">—</p>;
   }
   return (
-    <table>
-      <thead>
-        <tr>
-          <th className="w-20 text-left">Hora</th>
-          <th className="text-left">Paciente</th>
-          <th className="w-28 text-left">Expediente</th>
-          <th className="w-40 text-left">Categoría</th>
-        </tr>
-      </thead>
-      <tbody>
-        {citas.map((c) => (
-          <tr key={c.id} className="evitar-corte">
-            <td className="tabular-nums">{formatHora(c.hora)}</td>
-            <td>{c.nombrePaciente || "Sin nombre"}</td>
-            <td>{c.expediente.trim() || "—"}</td>
-            <td>{metaCategoria(c.categoria).label}</td>
+    <div className="tabla-hoja">
+      <table>
+        <thead>
+          <tr>
+            <th className="w-20 text-left">Hora</th>
+            <th className="text-left">Paciente</th>
+            <th className="w-28 text-left">Expediente</th>
+            <th className="w-40 text-left">Categoría</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {citas.map((c) => (
+            <tr key={c.id} className="evitar-corte">
+              <td className="tabular-nums">{formatHora(c.hora)}</td>
+              <td>{c.nombrePaciente || "Sin nombre"}</td>
+              <td>{c.expediente.trim() || "—"}</td>
+              <td>{metaCategoria(c.categoria).label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

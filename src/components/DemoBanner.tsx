@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { avisar } from "@/lib/avisos";
 import { restablecerDatosDemo } from "@/lib/store";
 import { Button } from "./ui";
 import { AlertTriangle, RotateCcw } from "./icons";
@@ -17,12 +18,12 @@ export function DemoBanner() {
   const [confirmando, setConfirmando] = useState(false);
 
   return (
-    <div className="no-imprimir border-b border-marca-oro/30 bg-marca-oro/10">
-      <div className="mx-auto flex min-h-11 w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-1.5 text-sm sm:px-6">
+    <div className="no-imprimir border-b border-marca-oro/20 bg-marca-oro/[0.07]">
+      <div className="mx-auto flex min-h-11 w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-1.5 text-xs sm:px-6 sm:text-sm">
         <p className="flex items-center gap-2 text-marca-oro">
           <AlertTriangle width={16} height={16} className="shrink-0" />
           <span>
-            <span className="font-medium">Demo project — all data is fictional.</span>
+            <span className="font-medium">Versión demo: todos los datos son ficticios.</span>
             <span className="hidden text-texto-suave md:inline">
               {" "}
               Los cambios se guardan solo en este navegador.
@@ -39,6 +40,7 @@ export function DemoBanner() {
               onClick={() => {
                 restablecerDatosDemo();
                 setConfirmando(false);
+                avisar("Se restablecieron los datos de ejemplo.");
               }}
             >
               Sí, restablecer
@@ -49,7 +51,7 @@ export function DemoBanner() {
           </span>
         ) : (
           <Button
-            variant="secondary"
+            variant="ghost"
             size="sm"
             title="Borra tus cambios y recarga los datos de ejemplo"
             onClick={() => setConfirmando(true)}

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Categoria } from "@/types";
 import { CATEGORIAS, esCategoria } from "@/lib/citas";
+import { Cargando } from "@/components/ui";
 import { VistaCalendario } from "@/components/VistaCalendario";
 
 /**
@@ -21,7 +22,7 @@ export default async function CalendarioPage({
   const slug: Categoria = esCategoria(categoria) ? categoria : "consulta-general";
 
   return (
-    <Suspense fallback={<div className="py-20 text-center text-texto-suave">Cargando…</div>}>
+    <Suspense fallback={<Cargando />}>
       <VistaCalendario categoria={slug} />
     </Suspense>
   );

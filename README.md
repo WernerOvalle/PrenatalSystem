@@ -14,13 +14,13 @@ La franja superior muestra el aviso de demo y el botón **Restablecer demo**. Co
 
 ## Pantallas
 
-- **Inicio**: los tres accesos, `Generar nueva cita`, `Reprogramar` y `Nuevo ingreso`, más el resumen de las citas de hoy.
-- **Generar nueva cita**: nombre, # expediente, fecha, hora, teléfono del paciente, teléfono de un familiar y categoría. El nombre autocompleta con los pacientes ya registrados.
-- **Reprogramar**: se busca la cita por nombre, expediente o categoría, se elige de la lista y se le asigna nueva fecha y hora. Queda registrada la fecha anterior.
+- **Inicio**: las tres acciones rápidas, `Nueva cita`, `Reprogramar` y `Nuevo ingreso`, más el resumen de hoy con indicadores, asistencia, categorías y una vista previa de la agenda.
+- **Nueva cita**: nombre, expediente, fecha, hora, teléfono del paciente, teléfono de un familiar y categoría. El nombre autocompleta con los pacientes ya registrados y, al elegir uno, rellena su expediente y teléfonos si están vacíos.
+- **Reprogramar**: en tres pasos se busca la cita por nombre, expediente o categoría, se elige de la lista y se le asigna nueva fecha y hora. Queda registrada la fecha anterior.
 - **Nuevo ingreso**: el paciente que llega sin cita previa. Se registra sobre la fecha de hoy con su hora de llegada y nace ya marcado como presente.
 - **Calendario** (una vista por categoría): rejilla mensual de domingo a sábado; cada día muestra cuántas citas tiene. Al elegir un día se abre su agenda.
-- **Agenda del día**: ordenada por hora, con los dos teléfonos como enlaces para llamar y los dos ejes de cada cita (ver abajo).
-- **Todos pacientes**: totales de citas de la fecha elegida, con desglose por categoría.
+- **Agenda del día**: ordenada por hora, con búsqueda, filtros por categoría, navegación entre días, los dos teléfonos como enlaces para llamar y los dos ejes de cada cita (ver abajo).
+- **Pacientes**: totales de citas de la fecha elegida, con asistencia y desglose por categoría.
 - **Reportes**: los dos documentos imprimibles del día (ver abajo).
 
 La campana del encabezado cuenta las citas de hoy que siguen sin confirmar.
@@ -66,15 +66,22 @@ src/lib/fecha.ts     fechas, horas y rejilla del calendario (sin dependencias)
 src/lib/citas.ts     categorías, estados, asistencia y selectores puros
 src/lib/store.ts     persistencia en localStorage + useSyncExternalStore
 src/lib/demo.ts      datos de ejemplo (ficticios) y su generador
-src/components/      DemoBanner, Nav, Calendario, CitaFila, Hoja*, iconos y primitivas de UI
-src/app/             Inicio, calendario/[categoria], agenda, totales, reportes
+src/lib/presentacion.ts  validaciones, búsquedas e indicadores de la interfaz
+src/lib/avisos.ts    avisos breves de confirmación
+src/components/      DemoBanner, Nav, Avisos, SelectorFecha, Calendario, CitaFila, Hoja*, iconos y primitivas de UI
+src/app/             Inicio, calendario/[categoria], agenda, totales, reportes y 404
+tests/               pruebas unitarias, de componentes y de navegador
 ```
 
 Las citas guardadas antes de que existieran `asistencia` y `origen` se completan al leerlas
 en `store.ts`, así que los datos viejos del navegador siguen sirviendo sin migración.
 
-`src/lib/` es lógica pura sin React, así que se puede probar directamente con
-`node --experimental-strip-types`.
+## Pruebas
+
+Las pruebas usan el ejecutor integrado de Node (`node:test`) y no añaden dependencias.
+
+- `pnpm test`: lógica de fechas y citas, validaciones, avisos, almacenamiento y render de componentes.
+- `pnpm test:e2e`: recorre la app compilada en Chrome o Chromium. Antes hay que ejecutar `pnpm build`. Si el navegador no está en una ruta habitual, indícalo con `CHROME_PATH`; si no hay ninguno, estas pruebas se omiten.
 
 ## Requisitos
 
@@ -89,6 +96,8 @@ pnpm dev          # desarrollo en http://localhost:3000
 pnpm build        # exportación estática a out/
 pnpm preview      # servir out/ en http://localhost:4000 (servidor propio, sin dependencias)
 pnpm lint         # ESLint
+pnpm test         # pruebas unitarias y de componentes
+pnpm test:e2e     # pruebas en navegador sobre out/
 pnpm run deploy   # build + subida a Azure Static Web Apps (ver DEPLOY.md)
 ```
 
